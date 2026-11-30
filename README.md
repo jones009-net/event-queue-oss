@@ -63,6 +63,13 @@ Tests use fixtures and mocks; they do not authenticate a real account or play mu
 - [Playlists and radio](docs/playlists-and-radio.md)
 - [API contract](packages/contracts/README.md)
 
+## Maintainer and contribution history
+
+[Jones-009](https://github.com/Jones-009) and
+[jones009-net](https://github.com/jones009-net) are operated by the same maintainer.
+See [MAINTAINERS.md](MAINTAINERS.md) for the account declaration and earlier
+public diagnostic work.
+
 ## License
 
 Original project code and original geometric application icons are licensed under [MIT](LICENSE). External packages, SDK components, fonts and runtime libraries retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). Service-provided metadata and artwork are not covered by the project's license.
