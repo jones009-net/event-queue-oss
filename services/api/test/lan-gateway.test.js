@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import https from 'node:https';
+import { checkServerIdentity } from 'node:tls';
 import { once } from 'node:events';
 import { createLanGateway, isPrivateLanAddress } from '../src/lan-gateway.js';
 import { createApp } from '../src/app.js';
@@ -34,6 +35,9 @@ async function fixture(t, { backend, ...options } = {}) {
   function request(path, { method = 'GET', headers = {}, body } = {}) {
     return new Promise((resolve, reject) => {
       const req = https.request({ hostname: '127.0.0.1', port, path, method, ca: cert,
+        // Validate the actual TLS endpoint independently of the HTTP Host header
+        // that these application-layer host/origin tests deliberately vary.
+        checkServerIdentity: (_servername, peerCertificate) => checkServerIdentity('127.0.0.1', peerCertificate),
         headers: { Host: `${address}:${port}`, ...headers }, agent: false }, response => {
         assert.equal(response.socket.authorized, true);
         const chunks = [];
@@ -275,7 +279,7 @@ test('SSE is forwarded immediately, and revocation closes the stream and invalid
   stream.end();
   const [response] = await once(stream, 'response');
   assert.equal(response.statusCode, 200);
-  if (!interceptedTls) assert.equal(response.socket.authorized, true);
+  assert.equal(response.socket.authorized, true);
   assert.match(response.headers['content-type'], /^text\/event-stream/);
   response.setEncoding('utf8');
   const [frame] = await once(response, 'data');
