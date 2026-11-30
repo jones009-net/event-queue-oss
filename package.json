@@ -1,0 +1,20 @@
+{
+  "name": "event-queue-oss",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local music request queue with a Flutter client and Node API",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "npm --prefix services/api start",
+    "test": "npm --prefix services/api test",
+    "test:all": "node scripts/verify.mjs",
+    "demo:windows": "node scripts/start-demo.mjs",
+    "build:windows": "powershell -NoProfile -File scripts/build-windows.ps1",
+    "test:windows": "powershell -NoProfile -File scripts/test-windows.ps1",
+    "build:web": "powershell -NoProfile -File scripts/build-web.ps1",
+    "demo:web": "node scripts/start-web.mjs --open"
+  },
+  "license": "MIT"
+}
